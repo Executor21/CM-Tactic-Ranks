@@ -1,0 +1,28 @@
+{
+  "name": "cm-tactic-ranks",
+  "productName": "CM Tactic Ranks",
+  "version": "1.1.1",
+  "description": "CM Tactic Ranks - rankings of the champman0102 Tactic Benchmark League for Championship Manager 01/02, with the game's pitch view and one-click copy of the .tct files",
+  "main": "main.js",
+  "author": "Executor21",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/positions.test.js",
+    "data": "node tools/build-data.js",
+    "dist": "electron-builder --win portable --x64",
+    "dist:x32": "electron-builder --win portable --ia32"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "net.executor21.cmtacticranks",
+    "productName": "CM Tactic Ranks",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "package.json", "build/icon.png", "data/tactics.json", "src/**/*"],
+    "win": { "target": ["portable"], "icon": "build/icon.ico", "signAndEditExecutable": false },
+    "portable": { "artifactName": "CM Tactic Ranks ${version} ${arch}.exe" }
+  }
+}
