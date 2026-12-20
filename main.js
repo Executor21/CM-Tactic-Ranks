@@ -29,9 +29,9 @@ function buildMenu() {
   const meta = loadData().meta;
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: '&File', submenu: [
-      { label: '&Copy Tactic to Folder', accelerator: 'CmdOrCtrl+S', click: () => send('copy') },
+      { label: '&Copy Tactic To Folder', accelerator: 'CmdOrCtrl+S', click: () => send('copy') },
       { type: 'separator' },
-      { label: 'C&hoose Tactics Folder...', click: () => send('chooseFolder') },
+      { label: 'C&hoose Tactics Folder…', click: () => send('chooseFolder') },
       { label: '&Open Tactics Folder', click: () => send('openFolder') },
       { type: 'separator' },
       { label: 'E&xit', click: () => app.quit() },
@@ -41,13 +41,13 @@ function buildMenu() {
       { role: 'copy' }, { role: 'selectAll' },
     ] },
     { label: '&View', submenu: [
-      { label: '&Dark theme', click: () => send('themeDark') },
-      { label: '&Light theme', click: () => send('themeLight') },
+      { label: '&Dark Theme', click: () => send('themeDark') },
+      { label: '&Light Theme', click: () => send('themeLight') },
     ] },
     { label: '&Help', submenu: [
-      { label: 'Tactic Benchmark &website', click: () => shell.openExternal(meta.site) },
-      { label: 'Benchmark &data (GitLab)', click: () => shell.openExternal(meta.source) },
-      { label: 'Forum &topic', click: () => shell.openExternal('https://champman0102.co.uk/viewtopic.php?t=3031') },
+      { label: 'Tactic Benchmark &Website', click: () => shell.openExternal(meta.site) },
+      { label: 'Benchmark &Data (GitLab)', click: () => shell.openExternal(meta.source) },
+      { label: 'Forum &Topic', click: () => shell.openExternal('https://champman0102.co.uk/viewtopic.php?t=3031') },
       { type: 'separator' },
       { label: '&About ' + APP_NAME, click: () => send('about') },
     ] },
@@ -79,7 +79,7 @@ function createWindow() {
 // ---------------------------------------------------------------- IPC
 ipcMain.handle('data:get', () => {
   const d = loadData();
-  return { meta: d.meta, version: app.getVersion(), tactics: d.tactics.map(({ b, ...rest }) => rest) };
+  return { meta: d.meta, version: app.getVersion().replace(/\.0$/, ''), tactics: d.tactics.map(({ b, ...rest }) => rest) };
 });
 ipcMain.handle('settings:get', () => readSettings());
 ipcMain.handle('settings:set', (_e, p) => patchSettings(p));

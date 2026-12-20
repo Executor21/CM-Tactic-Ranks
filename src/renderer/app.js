@@ -348,11 +348,14 @@ async function init() {
   $('aboutBody').innerHTML = '';
   const ab = $('aboutBody');
   const p = (txt) => { const e = document.createElement('p'); e.textContent = txt; ab.appendChild(e); return e; };
-  p('CM Tactic Ranks ' + d.version + ' by Executor21 (MIT licence).');
+  p('CM Tactic Ranks ' + d.version);
   p('Rankings come from the Tactic Benchmark League of the champman0102 community: every tactic played 100 seasons with PAS Giannina (identical players, mini Greek database by Tapani) against the 3.68 AI. ' +
     d.meta.count + ' tactics, data of ' + (d.meta.date || '?') + '. Source: ' + d.meta.source);
   p('The tactics belong to their creators. Positions on the pitch are worked out with the game\'s own routine from cm0102.exe 3.9.68, so they match the game\'s tactics screen.');
   p('Results are for the original 3.68 match engine. In other versions, or in the Bosman Edition, the order can differ.');
+  p('Free and open source software (MIT license): everyone can take the code.');
+  { const e = document.createElement('p'), a = document.createElement('a'); a.href = 'https://github.com/Executor21/CM-Tactic-Ranks'; a.target = '_blank'; a.textContent = 'github.com/Executor21/CM-Tactic-Ranks'; e.appendChild(a); ab.appendChild(e); }
+  p('\u00a9 2026 Executor21');
 
   const saveFilters = () => window.api.setSettings({ filters: { group: $('fGroup').value, ww: wwValue(), tier: +$('fTier').value } });
   for (const id of ['fGroup', 'fTier']) $(id).onchange = () => { if (id === 'fGroup') fillFormations(); saveFilters(); applyFilters(false); };

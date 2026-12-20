@@ -1,5 +1,9 @@
 # Changelog — CM Tactic Ranks
 
+## 1.2
+- **One look for all the tools.** The same About window everywhere (name, version, short description, free and open source note with a link to the repository, and `© 2026 Executor21` last). Every label, button and heading starts each word with a capital letter, menus included.
+- Rounded version number (1.2).
+
 ## 1.1.1
 - Οι ερωτήσεις «υπάρχει ήδη διαφορετικό αρχείο, να αντικατασταθεί;» (μία τακτική ή πολλές μαζί) βγαίνουν πλέον στο δικό του παράθυρο του προγράμματος, με την ίδια εμφάνιση και το ίδιο θέμα (Dark / Light), και όχι σε παράθυρο μηνύματος των Windows. Μόνο η επιλογή φακέλου μένει το παράθυρο των Windows.
 
