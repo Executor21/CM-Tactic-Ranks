@@ -11,7 +11,8 @@
     "test": "node --test test/positions.test.js",
     "data": "node tools/build-data.js",
     "dist": "electron-builder --win portable --x64",
-    "dist:x32": "electron-builder --win portable --ia32"
+    "dist:x32": "electron-builder --win portable --ia32",
+    "dist:win7": "electron-builder --win portable --x64 --ia32 -c.electronVersion=22.3.27"
   },
   "devDependencies": {
     "electron": "^33.2.1",
