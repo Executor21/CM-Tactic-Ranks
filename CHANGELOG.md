@@ -1,5 +1,10 @@
 # Changelog — CM Tactic Ranks
 
+## 1.3
+- **Final data of the Tactic Benchmark League** (2026 is its last year, no new tactics will come): 5,065 tactics, all stats refreshed from the final repository. Two tactics were missing and are now in: 3-6-1_Miro and 4-4-1-1_Miro.
+- New **Stacked** column and **Stacked** filter (two or more players in the same position cell, so the overview shows fewer than 11). All 172 tactics that average 70 points or more are stacked.
+- About: final-update text and thanks to Spectral and all creators.
+
 ## 1.2
 - **Windows 7 / 8 / 8.1 builds** (Electron 22, the last version that runs there): `... Win7 x64.exe` and `... Win7 x32.exe` next to the normal ones. Same program and version; build them with `npm run dist:win7`.
 - **One look for all the tools.** The same About window everywhere (name, version, short description, free and open source note with a link to the repository, and `© 2026 Executor21` last). Every label, button and heading starts each word with a capital letter, menus included.

@@ -56,6 +56,7 @@ for (const r of csv.slice(1)) {
     sd: num(r[col('SD')]), med: num(r[col('Med')]), p10: num(r[col('P10')]), p90: num(r[col('P90')]),
     min: num(r[col('Min')]), max: num(r[col('Max')]), ti: num(r[col('Title%')]), ap: num(r[col('AvgPos')]),
     gf: num(r[col('GF')]), ga: num(r[col('GA')]), gd: num(r[col('GD')]), hp: num(r[col('HomePts')]), awp: num(r[col('AwayPts')]),
+    sk: r[col('Stacked Players')] === 'Yes' ? 1 : 0, sc: num(r[col('Stacked Player Count')]) || 0,
     u: r[col('URL')], pos: Array.from({ length: 14 }, (_, k) => num(r[col('Pos' + (k + 1))])),
     file, b: bytes.toString('base64'),
   });

@@ -14,6 +14,7 @@ const COLS = [
   { id: 'c', title: 'Creator', w: 120, get: t => t.c, str: true },
   { id: 'f', title: 'Formation', w: 84, get: t => t.f, str: true, tip: 'Players per line: SW-D-DM-M-AM-F' },
   { id: 'w', title: 'WW', w: 52, get: t => t.w, str: true },
+  { id: 'sk', title: 'Stacked', w: 62, right: true, get: t => t.sk, show: t => (t.sk ? 'Yes (' + t.sc + ')' : 'No'), tip: 'Two or more players in the same position cell, so the overview shows fewer than 11 (number of stacked players)' },
   { id: 't', title: 'Tier', w: 40, right: true, get: t => t.t, tip: 'Tactics in the same tier are statistically level' },
   { id: 'a', title: 'Avg Pts', w: 60, right: true, get: t => t.a, show: t => fmt(t.a, 2), tip: 'Average points per season (26 games, 78 max)' },
   { id: 'ci', title: '95% CI', w: 92, right: true, get: t => t.lo, show: t => fmt(t.lo) + ' – ' + fmt(t.hi), tip: '95% confidence interval of the average' },
@@ -64,10 +65,10 @@ function fillFormations() {
 }
 
 function applyFilters(keepSel) {
-  const g = $('fGroup').value, ww = wwValue(), tier = +$('fTier').value, form = $('fForm').value;
+  const g = $('fGroup').value, stk = $('fStk').value, ww = wwValue(), tier = +$('fTier').value, form = $('fForm').value;
   const q = $('fText').value.trim().toLowerCase();
   const cur = S.view[S.sel];
-  let v = S.all.filter(t => (g === '*' || t.g === g) && (ww === '*' || t.w === ww) && (!tier || t.t <= tier) &&
+  let v = S.all.filter(t => (g === '*' || t.g === g) && (ww === '*' || t.w === ww) && (!tier || t.t <= tier) && (stk === '*' || String(t.sk) === stk) &&
     (form === '*' || t.f === form) && (!q || t.n.toLowerCase().includes(q) || (t.c || '').toLowerCase().includes(q)));
   const top = $('fTop').value;
   if (top) {
@@ -351,6 +352,8 @@ async function init() {
   p('CM Tactic Ranks ' + d.version);
   p('Rankings come from the Tactic Benchmark League of the champman0102 community: every tactic played 100 seasons with PAS Giannina (identical players, mini Greek database by Tapani) against the 3.68 AI. ' +
     d.meta.count + ' tactics, data of ' + (d.meta.date || '?') + '. Source: ' + d.meta.source);
+  p('Final data: 2026 is the last year of the Tactic Benchmark League (running since 2021). No new tactics will be added; everything stays online. 5,065 tactics played 100 seasons each: 2,341 Human, 477 TS Spectral test tactics and 2,247 Spec formation tests. Thanks to Spectral (TS Spectral) and to everyone who made, sent and discussed tactics.');
+  p('Stacked = two or more players in the same position cell, so the overview shows fewer than 11. All 172 tactics that average 70 points or more are stacked; the benchmark is not deterministic, so read the confidence intervals and tiers, not only the order.');
   p('The tactics belong to their creators. Positions on the pitch are worked out with the game\'s own routine from cm0102.exe 3.9.68, so they match the game\'s tactics screen.');
   p('Results are for the original 3.68 match engine. In other versions, or in the Bosman Edition, the order can differ.');
   p('Free and open source software (MIT license): everyone can take the code.');
@@ -361,6 +364,7 @@ async function init() {
   for (const id of ['fGroup', 'fTier']) $(id).onchange = () => { if (id === 'fGroup') fillFormations(); saveFilters(); applyFilters(false); };
   for (const r of document.querySelectorAll('input[name=ww]')) r.onchange = () => { saveFilters(); applyFilters(false); };
   $('fForm').onchange = () => applyFilters(false);
+  $('fStk').onchange = () => applyFilters(false);
   $('fTop').onchange = () => {
     const v = $('fTop').value;
     if (v) { S.sortCol = v; S.sortDir = v === 'ga' ? 1 : -1; }
@@ -371,7 +375,7 @@ async function init() {
   $('fClear').hidden = true;
   $('fClear').onclick = () => { $('fText').value = ''; $('fClear').hidden = true; applyFilters(true); $('fText').focus(); };
   $('bReset').onclick = () => {
-    $('fGroup').value = 'H'; setWW('*'); $('fTier').value = '0'; $('fTop').value = ''; $('fText').value = ''; $('fClear').hidden = true;
+    $('fGroup').value = 'H'; setWW('*'); $('fTier').value = '0'; $('fStk').value = '*'; $('fTop').value = ''; $('fText').value = ''; $('fClear').hidden = true;
     fillFormations(); $('fForm').value = '*'; S.sortCol = 'a'; S.sortDir = -1; saveFilters(); applyFilters(false); setStatus('Filters reset.');
   };
   $('bCompare').onclick = openCompare;
