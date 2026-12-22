@@ -2,8 +2,8 @@
 /* global POS, Pitch */
 const $ = (id) => document.getElementById(id);
 const ROWH = 18;
-const GROUP = { H: 'Human Tactics', T: 'TS Spectral Test Tactics', S: 'Spec Formation Tests' };
-const GSHORT = { H: 'Human', T: 'TS Spectral', S: 'Spec' };
+const GROUP = { H: 'Human Tactics', T: 'Spectral Test Tactics', S: 'Spec Formation Tests' };
+const GSHORT = { H: 'Human', T: 'Spectral', S: 'Spec' };
 
 const fmt = (v, d = 1) => (v == null || Number.isNaN(v) ? '' : Number(v).toFixed(d));
 const COLS = [
@@ -28,12 +28,36 @@ const COLS = [
   { id: 'max', title: 'Max', w: 38, right: true, get: t => t.max },
 ];
 
-const S = { all: [], view: [], sel: -1, sortCol: 'a', sortDir: -1, meta: {}, folder: '', marked: new Set(), anchor: -1 };
+const S = { all: [], view: [], sel: -1, sortCol: 'a', sortDir: -1, meta: {}, colOrder: [], colHidden: new Set(), folder: '', marked: new Set(), anchor: -1 };
 const MAXCMP = 5;
 const wwValue = () => (document.querySelector('input[name=ww]:checked') || {}).value || '*';
 const setWW = (v) => { for (const r of document.querySelectorAll('input[name=ww]')) r.checked = r.value === v; };
 
-function visibleCols() { return COLS.filter(c => !c.hideUnless || $('fGroup').value === '*'); }
+const ALWAYS = new Set(['mk', 'n']);   // the tick box and the Tactic name are always shown
+function orderedCols() {
+  const pos = new Map(S.colOrder.map((id, k) => [id, k]));
+  return COLS.slice().sort((a, b) => (a.id === 'mk' ? -1 : b.id === 'mk' ? 1 : (pos.has(a.id) ? pos.get(a.id) : 999) - (pos.has(b.id) ? pos.get(b.id) : 999)));
+}
+function visibleCols() { return orderedCols().filter(c => (ALWAYS.has(c.id) || !S.colHidden.has(c.id)) && (!c.hideUnless || $('fGroup').value === '*')); }
+function saveCols() { window.api.setSettings({ colOrder: S.colOrder, colHidden: [...S.colHidden] }); }
+function moveCol(from, to) {
+  if (from === to || from === 'mk' || to === 'mk') return;
+  const ids = orderedCols().map(c => c.id).filter(id => id !== 'mk');
+  ids.splice(ids.indexOf(from), 1); ids.splice(ids.indexOf(to), 0, from);
+  S.colOrder = ids; saveCols(); buildHeader(); renderRows(true);
+}
+function openColumns() {
+  const box = $('colsBody'); box.textContent = '';
+  for (const c of orderedCols()) {
+    if (c.id === 'mk') continue;
+    const l = document.createElement('label'); l.className = 'colItem';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = ALWAYS.has(c.id) || !S.colHidden.has(c.id); cb.disabled = ALWAYS.has(c.id);
+    cb.onchange = () => { if (cb.checked) S.colHidden.delete(c.id); else S.colHidden.add(c.id); saveCols(); buildHeader(); renderRows(true); };
+    l.appendChild(cb); l.appendChild(document.createTextNode(' ' + c.title + (c.id === 'g' ? ' (Shown With All Groups)' : '') + (ALWAYS.has(c.id) ? ' (Always On)' : '')));
+    box.appendChild(l);
+  }
+  $('cols').showModal();
+}
 
 function buildHeader() {
   const h = $('gridHeader'); h.textContent = '';
@@ -44,6 +68,13 @@ function buildHeader() {
     d.textContent = c.title;
     if (c.tip) d.title = c.tip;
     if (S.sortCol === c.id) { const a = document.createElement('span'); a.className = 'arrow'; a.textContent = S.sortDir < 0 ? '▼' : '▲'; d.appendChild(a); }
+    if (c.id !== 'mk') {
+      d.draggable = true;
+      d.ondragstart = (e) => { e.dataTransfer.setData('text/plain', c.id); e.dataTransfer.effectAllowed = 'move'; };
+      d.ondragover = (e) => { e.preventDefault(); d.classList.add('dropTo'); };
+      d.ondragleave = () => d.classList.remove('dropTo');
+      d.ondrop = (e) => { e.preventDefault(); d.classList.remove('dropTo'); moveCol(e.dataTransfer.getData('text/plain'), c.id); };
+    }
     d.onclick = () => {
       if (S.sortCol === c.id) S.sortDir = -S.sortDir; else { S.sortCol = c.id; S.sortDir = c.str || c.id === 'r' || c.id === 't' || c.id === 'ap' || c.id === 'ga' || c.id === 'sd' ? 1 : -1; }
       applyFilters(true);
@@ -336,6 +367,7 @@ async function init() {
   d.tactics.forEach((t, i) => { t.i = i; });
   S.all = d.tactics; S.meta = d.meta; S.folder = s.folder || '';
   applyTheme(s.theme);
+  S.colOrder = Array.isArray(s.colOrder) ? s.colOrder : []; S.colHidden = new Set(Array.isArray(s.colHidden) ? s.colHidden : []);
   $('thDark').onclick = () => setTheme('dark');
   $('thLight').onclick = () => setTheme('light');
   const f = s.filters || {};
@@ -352,8 +384,7 @@ async function init() {
   p('CM Tactic Ranks ' + d.version);
   p('Rankings come from the Tactic Benchmark League of the champman0102 community: every tactic played 100 seasons with PAS Giannina (identical players, mini Greek database by Tapani) against the 3.68 AI. ' +
     d.meta.count + ' tactics, data of ' + (d.meta.date || '?') + '. Source: ' + d.meta.source);
-  p('Final data: 2026 is the last year of the Tactic Benchmark League (running since 2021). No new tactics will be added; everything stays online. 5,065 tactics played 100 seasons each: 2,341 Human, 477 TS Spectral test tactics and 2,247 Spec formation tests. Thanks to Spectral (TS Spectral) and to everyone who made, sent and discussed tactics.');
-  p('Stacked = two or more players in the same position cell, so the overview shows fewer than 11. All 172 tactics that average 70 points or more are stacked; the benchmark is not deterministic, so read the confidence intervals and tiers, not only the order.');
+  p('Final data: 2026 is the last year of the Tactic Benchmark League (running since 2021). No new tactics will be added; everything stays online. 5,065 tactics played 100 seasons each: 2,341 Human, 477 Spectral test tactics and 2,247 Spec formation tests. Thanks to Spectral and to everyone who made, sent and discussed tactics.');
   p('The tactics belong to their creators. Positions on the pitch are worked out with the game\'s own routine from cm0102.exe 3.9.68, so they match the game\'s tactics screen.');
   p('Results are for the original 3.68 match engine. In other versions, or in the Bosman Edition, the order can differ.');
   p('Free and open source software (MIT license): everyone can take the code.');
@@ -409,6 +440,8 @@ async function init() {
   $('bCopy').onclick = copySelected;
   $('bFolder').onclick = async () => { const f2 = await window.api.chooseFolder(); if (f2) { S.folder = f2; showFolder(); } };
   $('bOpen').onclick = async () => { const r = await window.api.openFolder(); if (!r.ok) setStatus(r.error, 'err'); };
+  $('colsOk').onclick = () => $('cols').close();
+  $('colsReset').onclick = () => { S.colOrder = []; S.colHidden.clear(); saveCols(); buildHeader(); renderRows(true); openColumns(); };
   $('aboutOk').onclick = () => $('about').close();
   window.api.onMenu((a) => {
     if (a === 'copy') copySelected();
@@ -416,6 +449,7 @@ async function init() {
     else if (a === 'openFolder') $('bOpen').onclick();
     else if (a === 'find') { $('fText').focus(); $('fText').select(); }
     else if (a === 'about') $('about').showModal();
+    else if (a === 'columns') openColumns();
     else if (a === 'themeDark') setTheme('dark');
     else if (a === 'themeLight') setTheme('light');
   });

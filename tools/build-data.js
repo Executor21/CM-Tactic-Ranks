@@ -51,7 +51,7 @@ for (const r of csv.slice(1)) {
   if (!file) { problems.push(name + ': no .tct'); continue; }
   const bytes = fs.readFileSync(path.join(tt, folder, file));
   out.push({
-    n: name, g: G[r[col('Group')]], r: num(r[col('Rank in group')]), c: r[col('Creator')], f: r[col('Formation')],
+    n: name, g: G[r[col('Group')]], r: num(r[col('Rank in group')]), c: r[col('Creator')] === 'TS Spectral' ? 'Spectral' : r[col('Creator')], f: r[col('Formation')],
     w: r[col('WW/NWW')], t: num(r[col('Tier')]), a: num(r[col('AvgPts')]), lo: num(r[col('CI_lo')]), hi: num(r[col('CI_hi')]),
     sd: num(r[col('SD')]), med: num(r[col('Med')]), p10: num(r[col('P10')]), p90: num(r[col('P90')]),
     min: num(r[col('Min')]), max: num(r[col('Max')]), ti: num(r[col('Title%')]), ap: num(r[col('AvgPos')]),

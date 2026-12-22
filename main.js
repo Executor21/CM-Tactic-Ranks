@@ -41,6 +41,8 @@ function buildMenu() {
       { role: 'copy' }, { role: 'selectAll' },
     ] },
     { label: '&View', submenu: [
+      { label: '&Columns...', click: () => send('columns') },
+      { type: 'separator' },
       { label: '&Dark Theme', click: () => send('themeDark') },
       { label: '&Light Theme', click: () => send('themeLight') },
     ] },

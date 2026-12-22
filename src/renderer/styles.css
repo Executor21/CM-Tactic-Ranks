@@ -18,9 +18,10 @@ html[data-theme="light"] {
 html, body { margin:0; height:100%; font:12px var(--font); background:var(--bg); color:var(--text); overflow:hidden; }
 body { display:flex; flex-direction:column; }
 
-#filters { display:flex; align-items:center; gap:14px; padding:5px 8px; background:var(--panel); border-bottom:1px solid var(--line); flex:none; }
+#filters { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:5px 8px; background:var(--panel); border-bottom:1px solid var(--line); flex:none; }
 #filters label { display:flex; align-items:center; gap:5px; white-space:nowrap; }
-#filters label.grow { flex:1; min-width:120px; }
+#filters label.grow { flex:1; min-width:220px; }
+#filters .brk { flex-basis:100%; height:0; }
 #filters label.grow input { flex:1; min-width:0; }
 select, input { font:12px var(--font); padding:1px 3px; background:var(--input); color:var(--text); border:1px solid var(--btnLine); border-radius:2px; }
 input[type=radio], input[type=checkbox] { accent-color:var(--accent); }
@@ -89,8 +90,8 @@ dialog::backdrop { background:rgba(0,0,0,.15); }
 .search input { flex:1; min-width:0; padding-right:20px; }
 .search button { position:absolute; right:2px; top:50%; transform:translateY(-50%); border:0; background:none; color:var(--muted); font-size:11px; line-height:14px; width:16px; height:16px; padding:0; border-radius:8px; }
 .search button:hover { background:var(--line); color:var(--text); }
-#markbar { display:flex; align-items:center; gap:6px; padding:3px 8px; background:var(--panel2); border-bottom:1px solid var(--line); flex:none; }
-#markInfo { flex:1; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#markbar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:3px 8px; background:var(--panel2); border-bottom:1px solid var(--line); flex:none; }
+#markInfo { flex:1 1 260px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .cell.chk { padding:0 0 0 6px; }
 .cell.chk input { margin:2px 0 0; }
 .row.marked { background:var(--mark); }
@@ -125,3 +126,10 @@ dialog::backdrop { background:rgba(0,0,0,.15); }
 dialog.ask { min-width:360px; }
 dialog.ask .askMsg { margin:10px 0 6px; font-weight:600; }
 dialog.ask .askDetail { margin:0 0 10px; white-space:pre-wrap; color:var(--muted); max-height:260px; overflow:auto; }
+
+/* 1.4: column picker and drag order */
+.hcell.dropTo { box-shadow:inset 3px 0 0 var(--accent); }
+.hcell[draggable=true] { cursor:grab; }
+.colsHint { color:var(--muted); margin:6px 0 8px; }
+#colsBody { display:grid; grid-template-columns:1fr 1fr; gap:3px 18px; padding-bottom:6px; min-width:420px; }
+.colItem { display:flex; align-items:center; gap:4px; white-space:nowrap; }

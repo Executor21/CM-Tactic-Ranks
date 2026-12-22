@@ -10,7 +10,7 @@
 <div id="filters">
   <label>Group <select id="fGroup">
     <option value="H">Human Tactics</option>
-    <option value="T">TS Spectral Test Tactics</option>
+    <option value="T">Spectral Test Tactics</option>
     <option value="S">Spec Formation Tests</option>
     <option value="*">All Groups</option>
   </select></label>
@@ -31,6 +31,7 @@
     <option value="gf">Top 25 Scoring</option>
     <option value="ga">Top 25 Defence</option>
   </select></label>
+  <span class="brk"></span>
   <label class="grow">Find <span class="search"><input id="fText" type="text" placeholder="Tactic or creator"><button id="fClear" title="Clear" tabindex="-1">&#x2715;</button></span></label>
   <button id="bReset" class="btn" title="Reset all filters">Reset</button>
   <span id="count"></span>
@@ -68,6 +69,11 @@
   <div id="cmpHead"><span id="cmpTitle">Compare</span><button id="cmpClose" class="btn">Close (Esc)</button></div>
   <div id="cmpBody"></div>
 </div>
+<dialog id="cols">
+  <div class="dlgTitle">Columns</div>
+  <div class="dlgBody"><div class="colsHint">Tick the columns to show. Drag a column title in the list header to change the order.</div><div id="colsBody"></div></div>
+  <div class="dlgButtons"><button class="btn" id="colsReset">Reset Columns</button><button class="btn def" id="colsOk">OK</button></div>
+</dialog>
 <dialog id="about">
   <div class="dlgTitle">About CM Tactic Ranks</div>
   <div class="dlgBody" id="aboutBody"></div>

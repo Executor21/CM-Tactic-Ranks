@@ -1,5 +1,10 @@
 # Changelog — CM Tactic Ranks
 
+## 1.4
+- **Toolbar redesigned**: two tidy rows (filters, then Find / Reset / count), so nothing disappears when the window is narrow.
+- **Columns**: drag a column title to move it; **View > Columns...** chooses which columns show (Tactic is always on). Order and choice are remembered; Reset Columns restores the default.
+- The group is now called **Spectral** (not "TS Spectral"). The About text no longer explains Stacked.
+
 ## 1.3
 - **Final data of the Tactic Benchmark League** (2026 is its last year, no new tactics will come): 5,065 tactics, all stats refreshed from the final repository. Two tactics were missing and are now in: 3-6-1_Miro and 4-4-1-1_Miro.
 - New **Stacked** column and **Stacked** filter (two or more players in the same position cell, so the overview shows fewer than 11). All 172 tactics that average 70 points or more are stacked.
