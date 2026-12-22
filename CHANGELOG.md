@@ -3,6 +3,7 @@
 ## 1.3
 - **Final data of the Tactic Benchmark League** (2026 is its last year, no new tactics will come): 5,065 tactics, all stats refreshed from the final repository. Two tactics were missing and are now in: 3-6-1_Miro and 4-4-1-1_Miro.
 - New **Stacked** column and **Stacked** filter (two or more players in the same position cell, so the overview shows fewer than 11). All 172 tactics that average 70 points or more are stacked.
+- Everything starts each word with a capital letter (filters, options, buttons). **Copy Ticked To Folder** now sits next to **Copy .tct To Folder**, with Open Folder and Folder… in the same group. New **Tick All Shown** button for bulk selection.
 - About: final-update text and thanks to Spectral and all creators.
 
 ## 1.2

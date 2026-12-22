@@ -9,10 +9,10 @@
 <body>
 <div id="filters">
   <label>Group <select id="fGroup">
-    <option value="H">Human tactics</option>
-    <option value="T">TS Spectral test tactics</option>
-    <option value="S">Spec formation tests</option>
-    <option value="*">All groups</option>
+    <option value="H">Human Tactics</option>
+    <option value="T">TS Spectral Test Tactics</option>
+    <option value="S">Spec Formation Tests</option>
+    <option value="*">All Groups</option>
   </select></label>
   <span class="radios" id="fWW" title="Wingers">
     <label><input type="radio" name="ww" value="*" checked> All</label>
@@ -20,16 +20,16 @@
     <label><input type="radio" name="ww" value="NWW"> NWW</label>
   </span>
   <label>Tier <select id="fTier">
-    <option value="0">All tiers</option><option value="1">Tier 1</option><option value="3">Tiers 1 to 3</option>
-    <option value="5">Tiers 1 to 5</option><option value="10">Tiers 1 to 10</option>
+    <option value="0">All Tiers</option><option value="1">Tier 1</option><option value="3">Tiers 1 To 3</option>
+    <option value="5">Tiers 1 To 5</option><option value="10">Tiers 1 To 10</option>
   </select></label>
   <label>Stacked <select id="fStk"><option value="*">All</option><option value="1">Stacked Only</option><option value="0">Not Stacked</option></select></label>
   <label>Formation <select id="fForm"></select></label>
   <label>Show <select id="fTop">
-    <option value="">All tactics</option>
+    <option value="">All Tactics</option>
     <option value="a">Top 25</option>
-    <option value="gf">Top 25 scoring</option>
-    <option value="ga">Top 25 defence</option>
+    <option value="gf">Top 25 Scoring</option>
+    <option value="ga">Top 25 Defence</option>
   </select></label>
   <label class="grow">Find <span class="search"><input id="fText" type="text" placeholder="Tactic or creator"><button id="fClear" title="Clear" tabindex="-1">&#x2715;</button></span></label>
   <button id="bReset" class="btn" title="Reset all filters">Reset</button>
@@ -38,7 +38,7 @@
 <div id="markbar">
   <span id="markInfo">Tick tactics (or Ctrl+click / Shift+click) to compare or copy several at once.</span>
   <button id="bCompare" class="btn" disabled>Compare</button>
-  <button id="bCopyMarked" class="btn" disabled>Copy ticked to folder</button>
+  <button id="bTickAll" class="btn" title="Tick every tactic in the list below (after the filters)">Tick All Shown</button>
   <button id="bUnmark" class="btn" disabled>Clear ticks</button>
   <span class="theme" title="Theme"><button id="thDark">Dark</button><button id="thLight">Light</button></span>
 </div>
@@ -54,8 +54,9 @@
     <div id="tSub">&nbsp;</div>
     <div id="pitchBox"></div>
     <div id="actions">
-      <button id="bCopy" class="btn def" disabled>Copy .tct to folder</button>
-      <button id="bOpen" class="btn">Open folder</button>
+      <button id="bCopy" class="btn def" disabled>Copy .tct To Folder</button>
+      <button id="bCopyMarked" class="btn" disabled>Copy Ticked To Folder</button>
+      <button id="bOpen" class="btn">Open Folder</button>
       <button id="bFolder" class="btn">Folder…</button>
     </div>
     <div id="folder" title="Folder the tactic is copied to"></div>

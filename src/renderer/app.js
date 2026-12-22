@@ -2,7 +2,7 @@
 /* global POS, Pitch */
 const $ = (id) => document.getElementById(id);
 const ROWH = 18;
-const GROUP = { H: 'Human tactics', T: 'TS Spectral test tactics', S: 'Spec formation tests' };
+const GROUP = { H: 'Human Tactics', T: 'TS Spectral Test Tactics', S: 'Spec Formation Tests' };
 const GSHORT = { H: 'Human', T: 'TS Spectral', S: 'Spec' };
 
 const fmt = (v, d = 1) => (v == null || Number.isNaN(v) ? '' : Number(v).toFixed(d));
@@ -233,11 +233,11 @@ function markRange(a, b) {
 function updateMarks() {
   const n = S.marked.size;
   $('markInfo').textContent = n ? n + ' ticked' + (n > MAXCMP ? ' (compare takes up to ' + MAXCMP + ')' : '') + ': ' + [...S.marked].slice(0, 6).map(i => S.all[i].n).join(', ') + (n > 6 ? ', ...' : '')
-    : 'Tick tactics (box, Ctrl+click, Shift+click or Space) to compare or copy several at once.';
+    : 'Tick tactics (box, Ctrl+click, Shift+click, Space or Tick All Shown) to compare or copy several at once.';
   $('bCompare').disabled = n < 2 || n > MAXCMP;
   $('bCompare').textContent = 'Compare' + (n ? ' (' + n + ')' : '');
   $('bCopyMarked').disabled = !n;
-  $('bCopyMarked').textContent = 'Copy ticked to folder' + (n ? ' (' + n + ')' : '');
+  $('bCopyMarked').textContent = 'Copy Ticked To Folder' + (n ? ' (' + n + ')' : '');
   $('bUnmark').disabled = !n;
   renderRows(true);
 }
@@ -380,6 +380,7 @@ async function init() {
   };
   $('bCompare').onclick = openCompare;
   $('bCopyMarked').onclick = copyMarked;
+  $('bTickAll').onclick = () => { for (const t of S.view) S.marked.add(t.i); updateMarks(); };
   $('bUnmark').onclick = () => { S.marked.clear(); updateMarks(); };
   $('cmpClose').onclick = closeCompare;
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('compare').hidden) { e.preventDefault(); closeCompare(); } });

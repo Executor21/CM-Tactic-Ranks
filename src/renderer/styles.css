@@ -51,9 +51,9 @@ input[type=radio], input[type=checkbox] { accent-color:var(--accent); }
 #pitchBox { width:100%; }
 svg.pitch { width:100%; height:auto; display:block; border:1px solid #000; }
 svg.pitch .plabel { font:700 9.5px Tahoma, Verdana, Arial, sans-serif; fill:#fff; pointer-events:none; }
-#actions { display:flex; gap:6px; }
+#actions { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
 #actions .btn { flex:none; }
-#actions #bCopy { flex:1; }
+#actions .btn { white-space:normal; }
 button.btn { min-width:70px; padding:4px 10px; border:1px solid var(--btnLine); background:var(--btn); border-radius:2px; font:12px var(--font); color:var(--text); }
 button.btn:hover:not(:disabled) { border-color:var(--accent); }
 button.btn.def { border-color:var(--accent); font-weight:600; }
