@@ -1,5 +1,8 @@
 # Changelog — CM Tactic Ranks
 
+## 1.5
+- **Fix:** Shift+click after a filter or a sort marked rows counted from the old list. It now starts from the list you see.
+
 ## 1.4
 - **Toolbar redesigned**: two tidy rows (filters, then Find / Reset / count), so nothing disappears when the window is narrow.
 - **Columns**: drag a column title to move it; **View > Columns...** chooses which columns show (Tactic is always on). Order and choice are remembered; Reset Columns restores the default.

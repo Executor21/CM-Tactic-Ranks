@@ -1,7 +1,7 @@
 {
   "name": "cm-tactic-ranks",
   "productName": "CM Tactic Ranks",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "CM Tactic Ranks - rankings of the champman0102 Tactic Benchmark League for Championship Manager 01/02, with the game's pitch view and one-click copy of the .tct files",
   "main": "main.js",
   "author": "Executor21",

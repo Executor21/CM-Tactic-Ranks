@@ -99,6 +99,7 @@ function applyFilters(keepSel) {
   const g = $('fGroup').value, stk = $('fStk').value, ww = wwValue(), tier = +$('fTier').value, form = $('fForm').value;
   const q = $('fText').value.trim().toLowerCase();
   const cur = S.view[S.sel];
+  S.anchor = -1;   // Shift+click counts from a row of the list as it is now
   let v = S.all.filter(t => (g === '*' || t.g === g) && (ww === '*' || t.w === ww) && (!tier || t.t <= tier) && (stk === '*' || String(t.sk) === stk) &&
     (form === '*' || t.f === form) && (!q || t.n.toLowerCase().includes(q) || (t.c || '').toLowerCase().includes(q)));
   const top = $('fTop').value;

@@ -1,4 +1,4 @@
-# CM Tactic Ranks 1.4 (Electron)
+# CM Tactic Ranks 1.5 (Electron)
 
 Εφαρμογή για το Championship Manager 01/02 που δείχνει την κατάταξη των τακτικών του **Tactic Benchmark League** (champman0102 forum).
 Ανοίγει κάθε τακτική σε γήπεδο όπως η οθόνη Tactics του παιχνιδιού (Overview) και αντιγράφει το `.tct` στον φάκελο που της λες με ένα κουμπί.
